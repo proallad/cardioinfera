@@ -1,0 +1,29 @@
+ASSIGNMENT 17 - LOCAL TEST EVIDENCE
+Python 3.12.16
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_docs (test_api.ApiTests.test_docs) ... ok
+test_extra_field (test_api.ApiTests.test_extra_field) ... ok
+test_health (test_api.ApiTests.test_health) ... ok
+test_info (test_api.ApiTests.test_info) ... ok
+test_invalid_category (test_api.ApiTests.test_invalid_category) ... ok
+test_invalid_number_type (test_api.ApiTests.test_invalid_number_type) ... ok
+test_missing_feature (test_api.ApiTests.test_missing_feature) ... ok
+test_predict (test_api.ApiTests.test_predict) ... ok
+test_predict_order_invariance (test_api.ApiTests.test_predict_order_invariance) ... ok
+test_root_redirect (test_api.ApiTests.test_root_redirect) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.633s
+
+OK
+
+HTTP smoke tests using a running Uvicorn process:
+GET /health -> 200: {"status": "ok", "model_loaded": true}
+GET /info -> 200: {"model_type": "Logistic Regression", "features": ["age", "sex", "cp", "trestbps", "chol", "fbs", "restecg", "thalach", "exang", "oldpeak", "slope", "ca", "thal"], "model_version": "1.0.0", "target_mapping": {"0": "absence", "1": "presence"}, "intended_use": "Educational demonstration only; not a clinical diagnosis or medical device."}
+POST /predict -> 200: {"heart_disease": true}
+All three HTTP smoke checks passed.
+GET /docs -> 200
+
+Docker image build: NOT RUN (no container engine available).
+GitHub push and Render deployment: NOT RUN (account access required).

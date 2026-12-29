@@ -1,0 +1,46 @@
+{
+  "model_type": "Logistic Regression",
+  "model_version": "1.0.0",
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "target_mapping": {
+    "0": "absence",
+    "1": "presence"
+  },
+  "dataset_url": "https://www.kaggle.com/datasets/johnsmith88/heart-disease-dataset",
+  "dataset_sha256": "ddb2996b2f4db2e00aad13f4518200179ff69f79093838e3c21ffa672ebec0f1",
+  "raw_rows": 1025,
+  "duplicates_removed": 723,
+  "unique_rows": 302,
+  "train_rows": 241,
+  "test_rows": 61,
+  "split_random_state": 42,
+  "accuracy": 0.8361,
+  "f1_score": 0.8485,
+  "roc_auc": 0.9048,
+  "confusion_matrix": [
+    [
+      23,
+      5
+    ],
+    [
+      5,
+      28
+    ]
+  ],
+  "scikit_learn_version": "1.8.0",
+  "intended_use": "Educational demonstration only; not a clinical diagnosis or medical device."
+}
