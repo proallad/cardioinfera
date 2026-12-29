@@ -35,3 +35,158 @@ h1, h2, h3, h4 {
   background: #2DD4BF;
   color: #071725;
 }
+/* CardioInfera Hero Section */
+
+.hero-section {
+  min-height: calc(100svh - 80px);
+  display: flex;
+  align-items: center;
+  background: #071725;
+}
+
+.hero-section > div:last-child {
+  width: 100%;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      rgba(45, 212, 191, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(45, 212, 191, 0.035) 1px,
+      transparent 1px
+    );
+  background-size: 55px 55px;
+  mask-image: radial-gradient(
+    ellipse at 72% 50%,
+    black,
+    transparent 78%
+  );
+  pointer-events: none;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(13, 148, 136, 0.13),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.hero-gradient {
+  background: linear-gradient(
+    110deg,
+    #99f6e4,
+    #2dd4bf,
+    #22d3ee
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.heart-aura {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(45, 212, 191, 0.13),
+    transparent 72%
+  );
+  animation: auraPulse 4s ease-in-out infinite;
+}
+
+.heart-beat {
+  transform-origin: 250px 250px;
+  animation: heartPulse 2.4s ease-in-out infinite;
+}
+
+.orbit-ring {
+  transform-origin: 250px 250px;
+  animation: orbitRotation 45s linear infinite;
+}
+
+.ecg-wave {
+  stroke-dasharray: 125 700;
+  animation: ecgMove 3s linear infinite;
+}
+
+@keyframes heartPulse {
+  0%, 45%, 100% {
+    transform: scale(1);
+  }
+
+  12% {
+    transform: scale(1.045);
+  }
+
+  22% {
+    transform: scale(1);
+  }
+
+  32% {
+    transform: scale(1.025);
+  }
+}
+
+@keyframes orbitRotation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ecgMove {
+  from {
+    stroke-dashoffset: 125;
+  }
+
+  to {
+    stroke-dashoffset: -700;
+  }
+}
+
+@keyframes auraPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.is-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-beat,
+  .orbit-ring,
+  .ecg-wave,
+  .heart-aura {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
