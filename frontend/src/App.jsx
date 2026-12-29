@@ -1,6 +1,7 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import ModelStats from './components/ModelStats'
+import HowItWorks from './components/HowItWorks'
 
 function App() {
   return (
@@ -13,6 +14,8 @@ function App() {
         <Hero />
 
         <ModelStats />
+
+        <HowItWorks />
 
       </main>
 
