@@ -1,5 +1,21 @@
 # Heart Disease Prediction API
 
+## Live Deployment
+
+- GitHub Repository: https://github.com/proallad/heart-disease-fastapi
+- Live Application: https://heart-disease-fastapi-gij8.onrender.com/
+- Swagger API Documentation: https://heart-disease-fastapi-gij8.onrender.com/docs
+
+## Deployment and Testing Status
+
+- Docker image built successfully.
+- Docker container is running and healthy.
+- GitHub repository published successfully.
+- Application deployed successfully on Render.
+- GET /health: Passed (HTTP 200).
+- GET /info: Passed (HTTP 200).
+- POST /predict: Passed (HTTP 200).
+
 **Assignment 17 — FastAPI + Docker + Deployment**
 
 A small educational REST API that loads a trained scikit-learn Logistic Regression pipeline, accepts 13 numeric features, and returns a boolean prediction of the dataset's heart-disease class. It is intended to demonstrate ML model serving and container deployment, not medical diagnosis. Do not enter real patient data.
@@ -242,4 +258,4 @@ Official documentation: [Docker on Render](https://render.com/docs/docker), [Web
 - [ ] Verify live /health, /info and /predict
 - [ ] Capture Swagger and Render deploy screenshots if your instructor requires them
 
-Prepared and tested locally with Python: model trained, 10 API tests and HTTP smoke checks. Docker files are prepared but no container engine was available in the creation environment. GitHub publication and Render deployment require your authenticated accounts and have not yet been verified. Do not submit placeholder URLs.
+The project has been successfully built and tested using Docker on Windows, published to GitHub, and deployed on Render. All three live API endpoints have been verified successfully using cURL.
