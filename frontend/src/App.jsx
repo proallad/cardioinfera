@@ -1,28 +1,43 @@
 function App() {
   return (
-    <main className="min-h-screen bg-midnight flex items-center justify-center px-6">
+    <main className="relative flex min-h-screen items-center
+      justify-center overflow-hidden bg-midnight px-6">
 
-      <div className="text-center">
+      <div
+        aria-hidden="true"
+        className="absolute h-96 w-96 rounded-full
+        bg-teal-500/10 blur-[120px]"
+      />
 
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
+      <div className="relative text-center">
+
+        <img
+          src="/cardioinfera.svg"
+          alt=""
+          className="mx-auto mb-7 h-24 w-24
+          md:h-32 md:w-32"
+        />
+
+        <h1 className="font-heading text-4xl font-extrabold
+          tracking-tight sm:text-6xl md:text-7xl">
           Cardio<span className="text-brand">Infera</span>
         </h1>
 
-        <p className="mt-5 text-lg md:text-xl text-slate-300">
+        <p className="mt-5 text-base font-normal
+          text-slate-300 md:text-xl">
           From Data to Heart Health Insights.
         </p>
 
-        <div className="mt-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-teal-400/20 bg-teal-400/10 px-5 py-2 text-sm text-brand">
+        <div className="mx-auto mt-8 h-px w-24
+          bg-gradient-to-r from-transparent
+          via-teal-400 to-transparent" />
 
-            <span className="h-2 w-2 rounded-full bg-brand"></span>
-
-            Frontend Development
-          </span>
-        </div>
+        <p className="mt-6 text-xs font-medium
+          uppercase tracking-[0.2em] text-teal-300">
+          Machine Learning & Analytics
+        </p>
 
       </div>
-
     </main>
   )
 }

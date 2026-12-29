@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/inter";
 
 @theme {
   --color-midnight: #071725;
@@ -7,13 +9,29 @@
   --color-accent: #2563EB;
   --color-cloud: #F8FAFC;
   --color-muted: #64748B;
+
+  --font-heading: "Manrope Variable", sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background-color: #071725;
+  font-family: "Inter Variable", sans-serif;
+  background: #071725;
   color: #F8FAFC;
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Manrope Variable", sans-serif;
+}
+
+::selection {
+  background: #2DD4BF;
+  color: #071725;
 }
