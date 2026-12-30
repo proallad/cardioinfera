@@ -5,6 +5,7 @@ import HowItWorks from './components/HowItWorks'
 import PredictionForm from './components/PredictionForm'
 import Analytics from './components/Analytics'
 import ModelInsights from './components/ModelInsights'
+import Footer from './components/Footer'
 
 function App() {
   return (
@@ -30,6 +31,8 @@ function App() {
         <ModelInsights />
 
       </main>
+
+      <Footer />
 
     </div>
   )
