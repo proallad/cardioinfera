@@ -16,6 +16,19 @@ export default defineConfig({
     tailwindcss(),
   ],
 
+  server: {
+    proxy: {
+      '/api': {
+        target: 'https://heart-disease-fastapi-gij8.onrender.com',
+        changeOrigin: true,
+        secure: true,
+        timeout: 120000,
+        proxyTimeout: 120000,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
+  },
+
   define: {
     'import.meta.env.MODEL_STATS': JSON.stringify({
       accuracy: metadata.accuracy,

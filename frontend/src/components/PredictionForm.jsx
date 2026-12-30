@@ -1,4 +1,5 @@
 import { useState } from 'react'
+
 import {
   ArrowRight,
   ArrowLeft,
@@ -12,6 +13,10 @@ import {
   Stethoscope,
   FileCheck,
 } from 'lucide-react'
+
+import PredictionResult from './PredictionResult'
+
+// Sample input data
 
 const sampleData = {
   age: 55,
@@ -29,11 +34,14 @@ const sampleData = {
   thal: 2,
 }
 
+// Prediction form configuration
+
 const steps = [
   {
     title: 'Basic Information',
-    icon: ClipboardList,
     description: 'Enter basic sample information.',
+    icon: ClipboardList,
+
     fields: [
       {
         name: 'age',
@@ -42,6 +50,7 @@ const steps = [
         max: 120,
         unit: 'Years',
       },
+
       {
         name: 'sex',
         label: 'Sex',
@@ -50,6 +59,7 @@ const steps = [
           [1, 'Male'],
         ],
       },
+
       {
         name: 'cp',
         label: 'Chest Pain Category',
@@ -65,8 +75,10 @@ const steps = [
 
   {
     title: 'Measurements',
+    description:
+      'Provide cardiovascular measurements for the sample.',
     icon: Activity,
-    description: 'Enter cardiovascular measurements.',
+
     fields: [
       {
         name: 'trestbps',
@@ -75,6 +87,7 @@ const steps = [
         max: 300,
         unit: 'mmHg',
       },
+
       {
         name: 'chol',
         label: 'Serum Cholesterol',
@@ -82,6 +95,7 @@ const steps = [
         max: 1000,
         unit: 'mg/dL',
       },
+
       {
         name: 'fbs',
         label: 'Fasting Blood Sugar > 120 mg/dL',
@@ -90,6 +104,7 @@ const steps = [
           [1, 'Yes'],
         ],
       },
+
       {
         name: 'thalach',
         label: 'Maximum Heart Rate',
@@ -102,8 +117,10 @@ const steps = [
 
   {
     title: 'Clinical Features',
+    description:
+      'Complete the remaining clinical feature inputs.',
     icon: Stethoscope,
-    description: 'Select the dataset test features.',
+
     fields: [
       {
         name: 'restecg',
@@ -114,6 +131,7 @@ const steps = [
           [2, 'Category 2'],
         ],
       },
+
       {
         name: 'exang',
         label: 'Exercise-Induced Angina',
@@ -122,6 +140,7 @@ const steps = [
           [1, 'Yes'],
         ],
       },
+
       {
         name: 'oldpeak',
         label: 'ST Depression (Oldpeak)',
@@ -129,6 +148,7 @@ const steps = [
         max: 10,
         step: 'any',
       },
+
       {
         name: 'slope',
         label: 'ST Slope Category',
@@ -138,6 +158,7 @@ const steps = [
           [2, 'Category 2'],
         ],
       },
+
       {
         name: 'ca',
         label: 'Vessel Count Code',
@@ -149,6 +170,7 @@ const steps = [
           [4, 'Code 4'],
         ],
       },
+
       {
         name: 'thal',
         label: 'Thal Category',
@@ -164,35 +186,53 @@ const steps = [
 
   {
     title: 'Review',
-    icon: FileCheck,
     description: 'Review all 13 input features.',
+    icon: FileCheck,
     fields: [],
   },
 ]
 
 const allFields = steps.flatMap((step) => step.fields)
 
+// Shared input styles
+
 const inputStyle = `
-  w-full min-h-[52px] rounded-xl
-  border border-white/15 bg-[#071725]
-  px-4 py-3.5 text-base text-white
-  outline-none transition-all duration-200
+  w-full
+  rounded-xl
+  border
+  border-white/15
+  bg-[#071725]
+  px-4
+  py-3.5
+  text-white
+  outline-none
+  transition-all
+  duration-300
   placeholder:text-slate-500
   hover:border-teal-400/40
   focus:border-teal-400
-  focus:ring-4 focus:ring-teal-400/10
+  focus:ring-4
+  focus:ring-teal-400/10
   [color-scheme:dark]
 `
 
+// Main prediction form
+
 function PredictionForm() {
   const [currentStep, setCurrentStep] = useState(0)
+
   const [formData, setFormData] = useState({})
 
   const current = steps[currentStep]
+
   const CurrentIcon = current.icon
 
   const progress =
     ((currentStep + 1) / steps.length) * 100
+
+  const isReview = currentStep === steps.length - 1
+
+  // Input change handler
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -203,139 +243,273 @@ function PredictionForm() {
     }))
   }
 
+  // Move to next step
+
   function handleNext(event) {
     event.preventDefault()
 
     if (currentStep < steps.length - 1) {
-      setCurrentStep((previous) => previous + 1)
+      setCurrentStep(currentStep + 1)
     }
   }
 
+  // Move to previous step
+
   function handlePrevious() {
-    setCurrentStep((previous) =>
-      Math.max(previous - 1, 0)
-    )
+    if (currentStep > 0) {
+      setCurrentStep(currentStep - 1)
+    }
   }
+
+  // Reset form
 
   function handleReset() {
     setFormData({})
     setCurrentStep(0)
   }
 
+  // Load sample data
+
   function loadSample() {
     setFormData({ ...sampleData })
     setCurrentStep(0)
   }
 
+  // Format values for review
+
+  function getDisplayValue(field) {
+    const value = formData[field.name]
+
+    if (value === undefined || value === '') {
+      return 'Not provided'
+    }
+
+    if (field.options) {
+      const selected = field.options.find(
+        ([optionValue]) => optionValue === value
+      )
+
+      return selected ? selected[1] : value
+    }
+
+    return field.unit
+      ? `${value} ${field.unit}`
+      : value
+  }
+
   return (
     <section
       id="prediction"
-      className="relative scroll-mt-20 overflow-hidden
-      border-y border-white/5 bg-[#091C2B]
-      px-5 py-24 lg:py-32"
+      className="
+        relative
+        overflow-hidden
+        scroll-mt-20
+        bg-[#0A1C2B]
+        py-20
+        md:py-28
+      "
     >
 
-      {/* Background Effect */}
+      {/* Background Glow */}
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute
-        left-1/2 top-1/2 h-96 w-96
-        -translate-x-1/2 -translate-y-1/2
-        rounded-full bg-teal-500/5 blur-[120px]"
+        className="
+          pointer-events-none
+          absolute
+          left-1/2
+          top-20
+          h-[500px]
+          w-[700px]
+          -translate-x-1/2
+          rounded-full
+          bg-teal-500/5
+          blur-[130px]
+        "
       />
 
-      <div className="relative mx-auto max-w-5xl">
+      <div
+        className="
+          relative
+          z-10
+          mx-auto
+          max-w-6xl
+          px-5
+          sm:px-8
+          lg:px-16
+        "
+      >
 
         {/* Section Heading */}
 
         <div className="mb-12 text-center">
 
-          <div className="mb-5 inline-flex items-center
-            gap-2 rounded-full border border-teal-400/20
-            bg-teal-400/5 px-4 py-2
-            text-sm font-medium text-brand">
+          <div
+            className="
+              mb-5
+              inline-flex
+              items-center
+              gap-2
+              rounded-full
+              border
+              border-teal-400/20
+              bg-teal-400/5
+              px-4
+              py-2
+              text-sm
+              font-semibold
+              text-teal-400
+            "
+          >
 
             <HeartPulse size={18} />
+
             Interactive Prediction
 
           </div>
 
-          <h2 className="text-3xl font-extrabold
-            tracking-tight text-white md:text-5xl">
+          <h2
+            className="
+              text-3xl
+              font-bold
+              tracking-tight
+              text-white
+              sm:text-4xl
+              md:text-5xl
+            "
+          >
 
-            Heart Disease
-            <span className="text-brand">
-              {' '}Prediction
+            Heart Disease{' '}
+
+            <span
+              className="
+                bg-gradient-to-r
+                from-teal-400
+                to-cyan-400
+                bg-clip-text
+                text-transparent
+              "
+            >
+              Prediction
             </span>
 
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl
-            text-base leading-7 text-slate-400">
-
+          <p
+            className="
+              mx-auto
+              mt-5
+              max-w-xl
+              text-base
+              leading-7
+              text-slate-400
+            "
+          >
             Explore the trained machine learning model
             using sample cardiovascular data.
-
           </p>
 
         </div>
 
-        {/* Main Form */}
+        {/* Main Form Card */}
 
-        <div className="overflow-hidden rounded-3xl
-          border border-white/10 bg-[#0D2435]
-          shadow-2xl shadow-black/10">
+        <div
+          className="
+            overflow-hidden
+            rounded-3xl
+            border
+            border-white/10
+            bg-[#0F2537]
+            shadow-2xl
+            shadow-black/10
+          "
+        >
 
           {/* Form Header */}
 
-          <div className="flex flex-col justify-between
-            gap-5 border-b border-white/10
-            p-6 sm:flex-row sm:items-center md:p-8">
+          <div
+            className="
+              flex
+              flex-col
+              gap-5
+              border-b
+              border-white/10
+              p-6
+              sm:flex-row
+              sm:items-center
+              sm:justify-between
+              md:p-8
+            "
+          >
 
             <div className="flex items-center gap-4">
 
-              <div className="flex h-12 w-12
-                shrink-0 items-center justify-center
-                rounded-xl bg-teal-400/10 text-brand">
-
+              <div
+                className="
+                  flex
+                  h-12
+                  w-12
+                  shrink-0
+                  items-center
+                  justify-center
+                  rounded-xl
+                  bg-teal-400/10
+                  text-teal-400
+                "
+              >
                 <CurrentIcon size={25} />
-
               </div>
 
-              <div aria-live="polite">
+              <div>
 
-                <h3 className="text-xl font-bold
-                  text-white">
-
+                <h3
+                  className="
+                    text-lg
+                    font-bold
+                    text-white
+                    md:text-xl
+                  "
+                >
                   {current.title}
-
                 </h3>
 
-                <p className="mt-1 text-sm
-                  text-slate-400">
-
+                <p className="mt-1 text-sm text-slate-400">
                   Step {currentStep + 1} of {steps.length}
-
                 </p>
 
               </div>
 
             </div>
 
+            {/* Header Buttons */}
+
             <div className="flex flex-wrap gap-3">
 
               <button
                 type="button"
                 onClick={loadSample}
-                className="inline-flex items-center
-                gap-2 rounded-xl border border-teal-400/30
-                bg-teal-400/10 px-4 py-3 text-sm
-                font-medium text-brand transition-all
-                hover:bg-teal-400/20"
+                className="
+                  flex
+                  items-center
+                  justify-center
+                  gap-2
+                  rounded-xl
+                  border
+                  border-teal-400/30
+                  bg-teal-400/5
+                  px-4
+                  py-3
+                  text-sm
+                  font-medium
+                  text-teal-400
+                  transition-all
+                  duration-300
+                  hover:bg-teal-400/15
+                "
               >
 
                 <Database size={17} />
+
                 Load Sample
 
               </button>
@@ -343,13 +517,28 @@ function PredictionForm() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center
-                gap-2 rounded-xl border border-white/10
-                px-4 py-3 text-sm text-slate-300
-                transition-colors hover:bg-white/10"
+                className="
+                  flex
+                  items-center
+                  justify-center
+                  gap-2
+                  rounded-xl
+                  border
+                  border-white/10
+                  px-4
+                  py-3
+                  text-sm
+                  text-slate-300
+                  transition-all
+                  duration-300
+                  hover:border-white/20
+                  hover:bg-white/5
+                  hover:text-white
+                "
               >
 
                 <RotateCcw size={17} />
+
                 Reset
 
               </button>
@@ -358,54 +547,85 @@ function PredictionForm() {
 
           </div>
 
-          {/* Progress Bar */}
+          {/* Animated Progress Bar */}
 
           <div
-            className="h-1.5 w-full bg-white/5"
             role="progressbar"
             aria-label="Form progress"
-            aria-valuenow={progress}
             aria-valuemin={0}
             aria-valuemax={100}
+            aria-valuenow={progress}
+            className="h-1.5 w-full bg-white/5"
           >
 
             <div
-              className="h-full bg-gradient-to-r
-              from-teal-500 to-cyan-400
-              transition-all duration-500
-              motion-reduce:transition-none"
+              className="
+                h-full
+                rounded-r-full
+                bg-gradient-to-r
+                from-teal-500
+                to-cyan-400
+                transition-all
+                duration-700
+                ease-out
+                motion-reduce:transition-none
+              "
               style={{ width: `${progress}%` }}
             />
 
           </div>
 
-          {/* Step Indicator */}
+          {/* Step Indicators */}
 
-          <div className="grid grid-cols-4 gap-2
-            px-4 pt-8 md:px-10">
+          <div
+            className="
+              grid
+              grid-cols-4
+              gap-2
+              px-3
+              pt-8
+              sm:px-8
+            "
+          >
 
             {steps.map((step, index) => (
 
               <div
                 key={step.title}
-                className="flex flex-col items-center"
                 aria-current={
                   index === currentStep
                     ? 'step'
                     : undefined
                 }
+                className="
+                  flex
+                  flex-col
+                  items-center
+                  text-center
+                "
               >
 
                 <div
-                  className={`flex h-11 w-11 items-center
-                    justify-center rounded-full
-                    text-sm font-bold transition-all
-                    duration-300
+                  className={`
+                    flex
+                    h-10
+                    w-10
+                    items-center
+                    justify-center
+                    rounded-full
+                    border
+                    text-sm
+                    font-bold
+                    transition-all
+                    duration-500
+                    sm:h-11
+                    sm:w-11
                     ${
                       index <= currentStep
-                        ? 'bg-brand text-midnight'
-                        : 'border border-white/10 bg-white/5 text-slate-400'
-                    }`}
+                        ? 'border-teal-400 bg-teal-400 text-[#071725] shadow-lg shadow-teal-400/10'
+                        : 'border-white/10 bg-white/5 text-slate-400'
+                    }
+                  `}
                 >
 
                   {index < currentStep ? (
@@ -416,19 +636,21 @@ function PredictionForm() {
 
                 </div>
 
-                <span
-                  className={`mt-3 hidden text-center
-                    text-xs font-medium sm:block
+                <p
+                  className={`
+                    mt-3
+                    text-[10px]
+                    font-medium
+                    sm:text-xs
                     ${
-                      index === currentStep
-                        ? 'text-brand'
+                      index <= currentStep
+                        ? 'text-teal-400'
                         : 'text-slate-400'
-                    }`}
+                    }
+                  `}
                 >
-
                   {step.title}
-
-                </span>
+                </p>
 
               </div>
 
@@ -443,18 +665,30 @@ function PredictionForm() {
             className="p-6 md:p-10"
           >
 
-            <div className="mb-7">
+            <p
+              aria-live="polite"
+              className="
+                mb-7
+                text-sm
+                leading-6
+                text-slate-400
+              "
+            >
+              {current.description}
+            </p>
 
-              <p className="text-sm text-slate-400">
-                {current.description}
-              </p>
+            {/* Input Fields */}
 
-            </div>
+            {!isReview && (
 
-            {currentStep < 3 ? (
-
-              <div className="grid grid-cols-1
-                gap-6 md:grid-cols-2">
+              <div
+                className="
+                  grid
+                  grid-cols-1
+                  gap-6
+                  md:grid-cols-2
+                "
+              >
 
                 {current.fields.map((field) => (
 
@@ -462,13 +696,18 @@ function PredictionForm() {
 
                     <label
                       htmlFor={field.name}
-                      className="mb-3 block text-sm
-                      font-medium text-slate-200"
+                      className="
+                        mb-3
+                        block
+                        text-sm
+                        font-semibold
+                        text-slate-200
+                      "
                     >
 
                       {field.label}
 
-                      <span className="ml-1 text-brand">
+                      <span className="ml-1 text-teal-400">
                         *
                       </span>
 
@@ -485,7 +724,7 @@ function PredictionForm() {
                         className={inputStyle}
                       >
 
-                        <option value="">
+                        <option value="" disabled>
                           Select an option
                         </option>
 
@@ -495,6 +734,7 @@ function PredictionForm() {
                             <option
                               key={value}
                               value={value}
+                              className="bg-[#071725] text-white"
                             >
                               {label}
                             </option>
@@ -524,11 +764,14 @@ function PredictionForm() {
 
                     {field.unit && (
 
-                      <p className="mt-2 text-xs
-                        text-slate-400">
-
+                      <p
+                        className="
+                          mt-2
+                          text-xs
+                          text-slate-400
+                        "
+                      >
                         Unit: {field.unit}
-
                       </p>
 
                     )}
@@ -539,85 +782,131 @@ function PredictionForm() {
 
               </div>
 
-            ) : (
+            )}
+
+            {/* Review Section */}
+
+            {isReview && (
 
               <div>
 
-                {/* Review Section */}
-
-                <div className="mb-6 flex items-center
-                  gap-3">
+                <div
+                  className="
+                    mb-6
+                    flex
+                    items-center
+                    gap-3
+                  "
+                >
 
                   <FileCheck
                     size={23}
-                    className="text-brand"
+                    className="text-teal-400"
                   />
 
-                  <h3 className="text-xl
-                    font-semibold text-white">
-
+                  <h3
+                    className="
+                      text-lg
+                      font-bold
+                      text-white
+                      md:text-xl
+                    "
+                  >
                     Review Your Sample Data
-
                   </h3>
 
                 </div>
 
-                <div className="grid grid-cols-1
-                  gap-3 sm:grid-cols-2">
+                {/* Review Data Grid */}
 
-                  {allFields.map((field) => {
+                <div
+                  className="
+                    grid
+                    grid-cols-1
+                    gap-3
+                    md:grid-cols-2
+                  "
+                >
 
-                    const value = formData[field.name]
+                  {allFields.map((field) => (
 
-                    const displayValue =
-                      field.options?.find(
-                        ([code]) => code === value
-                      )?.[1] ?? value
+                    <div
+                      key={field.name}
+                      className="
+                        flex
+                        items-center
+                        justify-between
+                        gap-4
+                        rounded-xl
+                        border
+                        border-white/5
+                        bg-[#071725]/60
+                        px-4
+                        py-4
+                        transition-all
+                        duration-300
+                        hover:border-teal-400/20
+                        hover:bg-teal-400/5
+                      "
+                    >
 
-                    return (
-
-                      <div
-                        key={field.name}
-                        className="flex items-center
-                        justify-between gap-4 rounded-xl
-                        border border-white/5
-                        bg-midnight/60 p-4
-                        transition-colors
-                        hover:border-teal-400/20"
+                      <span
+                        className="
+                          text-sm
+                          text-slate-400
+                        "
                       >
+                        {field.label}
+                      </span>
 
-                        <span className="text-sm
-                          text-slate-400">
+                      <span
+                        className="
+                          shrink-0
+                          text-right
+                          text-sm
+                          font-semibold
+                          text-teal-400
+                        "
+                      >
+                        {getDisplayValue(field)}
+                      </span>
 
-                          {field.label}
+                    </div>
 
-                        </span>
-
-                        <span className="text-right
-                          text-sm font-semibold text-brand">
-
-                          {displayValue} {field.unit}
-
-                        </span>
-
-                      </div>
-
-                    )
-                  })}
+                  ))}
 
                 </div>
 
-                <div className="mt-6 flex items-center
-                  gap-3 rounded-xl border border-teal-400/20
-                  bg-teal-400/5 p-4">
+                {/* Validation Success */}
+
+                <div
+                  className="
+                    mt-6
+                    flex
+                    items-center
+                    gap-3
+                    rounded-xl
+                    border
+                    border-teal-400/20
+                    bg-teal-400/5
+                    p-4
+                  "
+                >
 
                   <Check
-                    size={20}
-                    className="shrink-0 text-brand"
+                    size={19}
+                    className="shrink-0 text-teal-400"
                   />
 
-                  <p className="text-sm text-teal-300">
-                    All 13 input features are ready for review.
+                  <p
+                    className="
+                      text-sm
+                      font-medium
+                      text-teal-400
+                    "
+                  >
+                    All 13 input features are ready
+                    for prediction.
                   </p>
 
                 </div>
@@ -628,60 +917,121 @@ function PredictionForm() {
 
             {/* Navigation Buttons */}
 
-            <div className="mt-10 flex flex-wrap
-              items-center justify-between gap-4
-              border-t border-white/10 pt-7">
+            <div
+              className="
+                mt-10
+                flex
+                items-center
+                justify-between
+                gap-4
+                border-t
+                border-white/10
+                pt-7
+              "
+            >
 
               <button
                 type="button"
-                disabled={currentStep === 0}
                 onClick={handlePrevious}
-                className="inline-flex items-center gap-2
-                rounded-xl border border-white/10
-                px-5 py-3 text-sm font-medium
-                text-slate-300 transition-colors
-                hover:bg-white/10
-                disabled:cursor-not-allowed
-                disabled:opacity-30"
+                disabled={currentStep === 0}
+                className="
+                  group
+                  flex
+                  items-center
+                  justify-center
+                  gap-2
+                  rounded-xl
+                  border
+                  border-white/10
+                  px-4
+                  py-3
+                  text-sm
+                  font-medium
+                  text-slate-300
+                  transition-all
+                  duration-300
+                  hover:border-teal-400/30
+                  hover:text-teal-400
+                  disabled:cursor-not-allowed
+                  disabled:opacity-30
+                  sm:px-6
+                "
               >
 
-                <ArrowLeft size={17} />
+                <ArrowLeft
+                  size={18}
+                  className="
+                    transition-transform
+                    group-hover:-translate-x-1
+                  "
+                />
+
                 Previous
 
               </button>
 
-              {currentStep < 3 ? (
+              {!isReview && (
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2
-                  rounded-xl bg-brand px-6 py-3
-                  text-sm font-bold text-midnight
-                  transition-all duration-300
-                  hover:-translate-y-0.5
-                  hover:bg-teal-300
-                  hover:shadow-lg
-                  hover:shadow-teal-500/20"
+                  className="
+                    group
+                    flex
+                    items-center
+                    justify-center
+                    gap-2
+                    rounded-xl
+                    bg-teal-400
+                    px-4
+                    py-3
+                    text-sm
+                    font-bold
+                    text-[#071725]
+                    transition-all
+                    duration-300
+                    hover:-translate-y-0.5
+                    hover:bg-teal-300
+                    hover:shadow-lg
+                    hover:shadow-teal-400/20
+                    sm:px-7
+                  "
                 >
 
                   {currentStep === 2
                     ? 'Review Data'
                     : 'Continue'}
 
-                  <ArrowRight size={17} />
+                  <ArrowRight
+                    size={18}
+                    className="
+                      transition-transform
+                      group-hover:translate-x-1
+                    "
+                  />
 
                 </button>
 
-              ) : (
+              )}
 
-                <p className="flex items-center gap-2
-                  text-sm font-medium text-brand">
+              {isReview && (
 
-                  <Check size={18} />
+                <div
+                  className="
+                    flex
+                    items-center
+                    gap-2
+                    text-xs
+                    font-medium
+                    text-teal-400
+                    sm:text-sm
+                  "
+                >
 
-                  Ready for API integration
+                  <ShieldCheck size={18} />
 
-                </p>
+                  Ready to Predict
+
+                </div>
 
               )}
 
@@ -689,25 +1039,54 @@ function PredictionForm() {
 
           </form>
 
+          {/* Real FastAPI Prediction Integration */}
+
+          {isReview && (
+
+            <div className="px-6 pb-8 md:px-10 md:pb-10">
+
+              <PredictionResult
+                key={JSON.stringify(formData)}
+                formData={formData}
+              />
+
+            </div>
+
+          )}
+
         </div>
 
         {/* Educational Disclaimer */}
 
-        <div className="mt-7 flex items-start
-          justify-center gap-2 text-center
-          text-xs leading-6 text-slate-400">
+        <div
+          className="
+            mx-auto
+            mt-7
+            flex
+            max-w-2xl
+            items-start
+            justify-center
+            gap-3
+            text-slate-400
+          "
+        >
 
           <ShieldCheck
-            size={17}
-            className="mt-1 shrink-0 text-brand"
+            size={18}
+            className="mt-0.5 shrink-0 text-teal-400"
           />
 
-          <p>
-
-            Educational demonstration only.
-            Use sample data and avoid entering
-            personal medical information.
-
+          <p
+            className="
+              text-center
+              text-xs
+              leading-6
+              sm:text-sm
+            "
+          >
+            For educational and demonstration purposes only.
+            Use sample data and avoid entering personal
+            medical information.
           </p>
 
         </div>
