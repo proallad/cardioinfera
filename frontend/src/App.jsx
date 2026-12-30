@@ -4,6 +4,7 @@ import ModelStats from './components/ModelStats'
 import HowItWorks from './components/HowItWorks'
 import PredictionForm from './components/PredictionForm'
 import Analytics from './components/Analytics'
+import ModelInsights from './components/ModelInsights'
 
 function App() {
   return (
@@ -25,6 +26,8 @@ function App() {
         <PredictionForm />
 
         <Analytics />
+
+        <ModelInsights />
 
       </main>
 

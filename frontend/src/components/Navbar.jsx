@@ -24,7 +24,7 @@ const links = [
   },
   {
     name: 'Model Insights',
-    href: '#how-it-works',
+    href: '#model-insights',
   },
   {
     name: 'API Docs',
